@@ -359,7 +359,7 @@ Nothing so far. :)
 - [~] Pedestals (Ancient, Eldritch, Arcane)
     - [ ] Stabilization
     - [X] Viewmodels
-- [ ] Candles (16 colors)
+- [x] ~~Candles (16 colors)~~ Not really needed anymore
 - [ ] Banners (TC specific)
 - [ ] Paving Stones (Arcane, Barrier, Travel)
 - [ ] Pillar Block (Directional decorative)
@@ -379,12 +379,12 @@ Nothing so far. :)
 - [X] Raw Ores (Amber, Cinnabar, Quicksilver)
 - [X] Amber Blocks
 - [ ] Thaumonomicon
-- [ ] Metal Clusters (Iron, Gold, Copper, Cinnabar - for purification)
-- [ ] Void Seed
+- [x] Metal Clusters (Iron, Gold, Copper, Cinnabar - for purification)
+- [x] Void Seed
 - [ ] Knowledge Fragments
 - [ ] Celestial Notes
 - [ ] Primordial Pearl
-- [ ] Magic Dust
+- [x] Magic Dust
 - [ ] Crystal Essence
 - [ ] Pech Wand (Pech mob drop)
 - [ ] Creative Flux Sponge (debug tool)
