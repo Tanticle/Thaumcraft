@@ -2,25 +2,18 @@ package art.arcane.thaumcraft.client.rendering;
 
 import art.arcane.thaumcraft.client.rendering.entity.models.*;
 import art.arcane.thaumcraft.items.FancyArmorItem;
-import art.arcane.thaumcraft.registries.ConfigItemComponents;
-import art.arcane.thaumcraft.registries.ConfigItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -49,12 +42,16 @@ public class FancyArmorLayer<S extends HumanoidRenderState, M extends HumanoidMo
 		poseStack.pushPose();
 		Identifier texture = armor.getTexture();
 		submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.armorCutoutNoCull(texture), (pose, buffer) -> {
-			armor.render(poseStack, buffer, lightCoords, OverlayTexture.NO_OVERLAY);
+			PoseStack stack = new PoseStack();
+			stack.last().set(pose);
+			armor.render(stack, buffer, lightCoords, OverlayTexture.NO_OVERLAY);
 		});
 		if(armor.isHasOverlay()) {
 			Identifier textureOverlay = armor.getOverlay();
 			submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.armorCutoutNoCull(textureOverlay), (pose, buffer) -> {
-				armor.renderOverlay(poseStack, buffer, lightCoords, OverlayTexture.NO_OVERLAY);
+				PoseStack stack = new PoseStack();
+				stack.last().set(pose);
+				armor.renderOverlay(stack, buffer, lightCoords, OverlayTexture.NO_OVERLAY);
 			});
 		}
 		poseStack.popPose();
