@@ -6,7 +6,8 @@
 
 - Rendering isn't working (BERs not showing)
 - Pedestals run pickup logic when their slot is empty
-- Arcane workbench menu needs a rewrite
+- Dioptra quads are drawn the wrong way around?
+- Research requirements are being ignored
 
 ## Cleanup
 
@@ -19,19 +20,9 @@
 
 ## 26.1 Update TODO
 
-- Runic Matrix is fucked up.
-- Fancy Armor models are inverted on the Y Axis.
-- Nametags are not being rendered.
-- Arcane Crafting Table interface is broken.
 - Particles.
 - Worldgen.
 ---
-
-## TODO
-
-### Bugs
-
-Nothing so far. :)
 
 ### Core Systems
 
@@ -229,7 +220,7 @@ Nothing so far. :)
     - [ ] Cloth Flaps
 - [ ] Fortress Armor
   -  [X] Main Armor Set
-  -  [X] Goggle Effect
+  -  [ ] Goggle Effect
   -  [ ] Devil Mask Effect
   -  [ ] Ghost Mask Effect
   -  [ ] Fiend Mask Effect
@@ -237,7 +228,7 @@ Nothing so far. :)
   - [X] Armor Piece
   - [X] Bauble
   - [X] Goggle Effect
-- [X] Boots of the Traveller
+- [X] Boots of the Traveler
 
 ### Equipment: Tools & Weapons
 

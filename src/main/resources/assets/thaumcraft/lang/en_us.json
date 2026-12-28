@@ -422,6 +422,10 @@
   "gui.thaumcraft.seal_config.filter_whitelist": "Whitelist",
   "gui.thaumcraft.seal_config.none": "None",
 
+  "gui.thaumcraft.arcane_crafting_cost": "%d vis",
+  "gui.thaumcraft.arcane_crafting_cost_discounted": "%d vis (%s discount)",
+  "gui.thaumcraft.arcane_crafting_vis": "%d available",
+
   "button.category.0": "Priority",
   "button.category.1": "Filter",
   "button.category.2": "Area",
