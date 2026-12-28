@@ -52,6 +52,10 @@ public class Colour {
         return value;
     }
 
+    public int argb32(float alpha) {
+        return ((int)(0xFF * alpha) & 0xFF) << 24 | (red & 0xFF) << 16 | (green & 0xFF) << 8 | (blue & 0xFF);
+    }
+
     public String hex() {
         if(alpha == (byte)0xFF)
             return String.format("#%02X%02X%02X", red, green, blue);

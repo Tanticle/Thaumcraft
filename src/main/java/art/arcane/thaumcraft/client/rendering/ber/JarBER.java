@@ -56,12 +56,8 @@ public class JarBER extends SimpleBER<JarBlockEntity, JarBER.RenderState> {
     @Override
     public void submit(RenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         if(RenderHelper.debugIsLookingAtBlock(state.blockPos) && state.aspect != null) {
-            poseStack.pushPose();
-            poseStack.translate(state.blockPos.getX() + 0.5F, state.blockPos.getY() + 1.5F, state.blockPos.getZ() + 0.5F);
-            float distance = (float)(camera.pos.distanceToSqr(state.blockPos.above().getCenter()));
-            submitNametag(poseStack, submitNodeCollector, state, camera, state.aspect.name(), distance);
-            submitNametag(poseStack, submitNodeCollector, state, camera, Component.literal(((int)(250 * state.fillPercent)) + " / 250 [" + String.format("%.0f", state.fillPercent * 100) + "%]"), distance);
-            poseStack.popPose();
+            submitNametag(poseStack, submitNodeCollector, state, camera, state.aspect.name(), -0.5F);
+            submitNametag(poseStack, submitNodeCollector, state, camera, Component.literal(((int)(250 * state.fillPercent)) + " / 250 [" + String.format("%.0f", state.fillPercent * 100) + "%]"), -0.75F);
         }
 
         if(state.aspect != null)

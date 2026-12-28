@@ -35,7 +35,7 @@ public abstract class SimpleBER<T extends BlockEntity, S extends BlockEntityRend
 
 	protected abstract void extractRenderState(T blockEntity, S state, float partialTicks, Vec3 cameraPosition);
 
-	protected void submitNametag(PoseStack stack, SubmitNodeCollector nodeCollection, S state, CameraRenderState camera, Component text, float distance) {
-		nodeCollection.submitNameTag(stack, Vec3.ZERO, 0, text, true, state.lightCoords, distance, camera);
+	protected void submitNametag(PoseStack stack, SubmitNodeCollector nodeCollection, S state, CameraRenderState camera, Component text, float yOffset) {
+		nodeCollection.submitNameTag(stack, new Vec3(0.5, 1.5 + yOffset, 0.5), 0, text, true, state.lightCoords, Vec3.atCenterOf(state.blockPos).distanceToSqr(camera.pos), camera);
 	}
 }

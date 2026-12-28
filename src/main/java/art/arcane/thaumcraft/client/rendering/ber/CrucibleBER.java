@@ -42,8 +42,8 @@ public class CrucibleBER extends SimpleBER<CrucibleBlockEntity, CrucibleBER.Rend
     @Override
     public void submit(RenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         if(RenderHelper.debugIsLookingAtBlock(renderState.blockPos)) {
-            /*submitNametag(poseStack, submitNodeCollector, renderState, cameraRenderState, Component.literal(renderState.isHot ? "Hot" : "Cool"));
-            submitNametag(poseStack, submitNodeCollector, renderState, cameraRenderState, Component.literal(renderState.debugString));*/
+            submitNametag(poseStack, submitNodeCollector, renderState, cameraRenderState, Component.literal(renderState.isHot ? "Hot" : "Cool"), -0.4F);
+            submitNametag(poseStack, submitNodeCollector, renderState, cameraRenderState, Component.literal(renderState.debugString), -0.7F);
         }
 
         if(renderState.fillHeight > 0) {
