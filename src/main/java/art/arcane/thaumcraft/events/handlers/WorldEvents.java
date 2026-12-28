@@ -1,14 +1,13 @@
 package art.arcane.thaumcraft.events.handlers;
 
 import art.arcane.thaumcraft.commands.GiveCommand;
+import art.arcane.thaumcraft.commands.ResearchCommand;
 import art.arcane.thaumcraft.commands.VisChargeCommand;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import art.arcane.thaumcraft.Thaumcraft;
@@ -47,6 +46,7 @@ public final class WorldEvents {
 			AuraCommands.register(e.getDispatcher());
 			VisChargeCommand.register(e.getDispatcher());
 			GiveCommand.register(e.getDispatcher());
+            ResearchCommand.register(e.getDispatcher());
 		}
     }
 }
