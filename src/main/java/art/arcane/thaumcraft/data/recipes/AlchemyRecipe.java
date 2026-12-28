@@ -26,6 +26,11 @@ public record AlchemyRecipe(
     }
 
 	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
+	@Override
 	public ItemStack assemble(Input input) {
 		return result.create();
 	}
