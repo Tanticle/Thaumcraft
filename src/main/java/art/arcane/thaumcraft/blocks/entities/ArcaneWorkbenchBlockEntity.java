@@ -1,13 +1,10 @@
 package art.arcane.thaumcraft.blocks.entities;
 
+import art.arcane.thaumcraft.data.aura.AuraHelper;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import art.arcane.thaumcraft.menus.ArcaneWorkbenchMenu;
 import art.arcane.thaumcraft.registries.ConfigBlockEntities;
@@ -33,5 +30,13 @@ public class ArcaneWorkbenchBlockEntity extends SimpleBlockEntity {
     @Override
     protected void saveData(ValueOutput output) {
         ContainerHelper.saveAllItems(output, this.inventory.getItems());
+    }
+
+    public float getCurrentVis() {
+        return AuraHelper.getVis(getLevel(), getBlockPos());
+    }
+
+    public float subtractVis(float amount) {
+        return AuraHelper.drainVis(getLevel(), getBlockPos(), amount, false);
     }
 }

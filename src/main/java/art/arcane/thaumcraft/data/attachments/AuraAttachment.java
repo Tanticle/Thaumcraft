@@ -63,7 +63,7 @@ public class AuraAttachment {
         this.flux = 0;
     }
 
-    public static float getBiomeAuraBase(RegistryAccess access, Holder<Biome> biome) {
+    private float getBiomeAuraBase(RegistryAccess access, Holder<Biome> biome) {
         try {
             Optional<ResourceKey<Biome>> key = biome.unwrapKey();
             if (key.isEmpty()) {

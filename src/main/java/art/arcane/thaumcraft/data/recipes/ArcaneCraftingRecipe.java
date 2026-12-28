@@ -1,5 +1,6 @@
 package art.arcane.thaumcraft.data.recipes;
 
+import art.arcane.thaumcraft.api.ThaumcraftUtils;
 import art.arcane.thaumcraft.util.codec.CodecCraftingGrid;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -10,6 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
@@ -70,6 +72,10 @@ public record ArcaneCraftingRecipe(
         return PlacementInfo.NOT_PLACEABLE;
     }
 
+    public int modifiedVisCost(Player player) {
+        return (int)(visAmount() * (1 + ThaumcraftUtils.getPlayerVisModifier(player)));
+    }
+
     @Override
     public RecipeBookCategory recipeBookCategory() {
         return null;
@@ -79,7 +85,7 @@ public record ArcaneCraftingRecipe(
         return matches(slots, level) && playerKnowsResearch(level, capability);
     }
 
-    public boolean playerKnowsResearch(Level level, IResearchCapability p) {
+    private boolean playerKnowsResearch(Level level, IResearchCapability p) {
         if (this.requiredResearch == null)
             return true;
         Holder<ResearchEntry> entry = ConfigDataRegistries.RESEARCH_ENTRIES.getHolder(level.registryAccess(), requiredResearch);

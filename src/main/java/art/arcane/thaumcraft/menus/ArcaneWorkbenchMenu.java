@@ -1,7 +1,13 @@
 package art.arcane.thaumcraft.menus;
 
+import art.arcane.thaumcraft.Thaumcraft;
+import art.arcane.thaumcraft.api.ThaumcraftUtils;
+import art.arcane.thaumcraft.api.aspects.Aspect;
+import art.arcane.thaumcraft.blocks.entities.ArcaneWorkbenchBlockEntity;
+import art.arcane.thaumcraft.registries.ConfigBlockEntities;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,16 +31,19 @@ import art.arcane.thaumcraft.util.CraftingUtils;
 import art.arcane.thaumcraft.util.PredicateSlot;
 import art.arcane.thaumcraft.util.better.ArcaneCraftingResultSlot;
 import art.arcane.thaumcraft.util.simple.SimpleBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
+public class ArcaneWorkbenchMenu extends AbstractContainerMenu implements ContainerListener {
 
     public static final int CONTAINER_SIZE = 15;
 
     public static final int DATA_ACTIVE_CRYSTALS = 0;
     public static final int DATA_REQUIRED_VIS = 1;
     public static final int DATA_AVAILABLE_VIS = 2;
+    public static final int DATA_DISCOUNT = 3;
 
     public static final int SLOT_CHAOS = 0;
     public static final int SLOT_ORDER = 1;
@@ -43,6 +52,12 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
     public static final int SLOT_FIRE = 4;
     public static final int SLOT_EARTH = 5;
     public static final int SLOT_GRID_START = SLOT_EARTH + 1;
+
+    private static final int SLOT_RESULT = 15;
+    private static final int SLOT_PLAYER_INV_START = 16;
+    private static final int SLOT_PLAYER_INV_END = 43;
+    private static final int SLOT_HOTBAR_START = 43;
+    private static final int SLOT_HOTBAR_END = 52;
 
     private final SimpleContainer craftingSlots;
     private final ResultContainer resultSlots = new ResultContainer();
@@ -53,16 +68,21 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
     @Getter
     private final SimpleContainerData data;
 
-    public ArcaneWorkbenchMenu(int containerId, Inventory playerInv) {
-        this(containerId, playerInv, new SimpleContainer(CONTAINER_SIZE), playerInv.player, ContainerLevelAccess.NULL);
+    private final ArcaneWorkbenchBlockEntity be;
+
+    private RecipeHolder<ArcaneCraftingRecipe> currentRecipe;
+
+    public ArcaneWorkbenchMenu(int containerId, Inventory playerInv, FriendlyByteBuf buffer) {
+        this(containerId, playerInv, playerInv.player.level().getBlockEntity(buffer.readBlockPos(), ConfigBlockEntities.ARCANE_WORKBENCH.entityType()).get(), ContainerLevelAccess.NULL);
     }
 
-    public ArcaneWorkbenchMenu(int pContainerId, Inventory playerInv, SimpleContainer craftingSlots, Player player, ContainerLevelAccess access) {
+    public ArcaneWorkbenchMenu(int pContainerId, Inventory playerInv, ArcaneWorkbenchBlockEntity be, ContainerLevelAccess access) {
         super(ConfigMenus.ARCANE_WORKBENCH.get(), pContainerId);
-        this.player = player;
+        this.player = playerInv.player;
         this.access = access;
-        this.craftingSlots = craftingSlots;
-        this.data = new SimpleContainerData(3);
+        this.craftingSlots = be.getInventory();
+        this.data = new SimpleContainerData(4);
+        this.be = be;
 
         populateCrystalSlots();
         for (int y = 0; y < 3; ++y) {
@@ -70,7 +90,7 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
                 this.addSlot(new Slot(this.craftingSlots, SLOT_GRID_START + (x + y * 3), 33 + x * 24, 6 + y * 24));
             }
         }
-        this.addSlot(new ArcaneCraftingResultSlot(player, this.craftingSlots, this.resultSlots, 0, 153, 30));
+        this.addSlot(new ArcaneCraftingResultSlot(player, this.craftingSlots, this.resultSlots, 0, 153, 30, be.getBlockPos()));
 
         for (int y = 0; y < 3; ++y) {
             for (int x = 0; x < 9; ++x) {
@@ -84,14 +104,15 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
 
         this.addDataSlots(data);
 
-        slotsChanged(craftingSlots);
+        addSlotListener(this);
     }
 
-    private static final int SLOT_RESULT = 15;
-    private static final int SLOT_PLAYER_INV_START = 16;
-    private static final int SLOT_PLAYER_INV_END = 43;
-    private static final int SLOT_HOTBAR_START = 43;
-    private static final int SLOT_HOTBAR_END = 52;
+    @Override
+    public void broadcastChanges() {
+        setData(DATA_AVAILABLE_VIS, (int)be.getCurrentVis());
+        setData(DATA_DISCOUNT, (int)(100 * ThaumcraftUtils.getPlayerVisModifier(player)));
+        super.broadcastChanges();
+    }
 
     @Override
     public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
@@ -186,13 +207,6 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         return true;
     }
 
-    public void slotsChanged(Container pInventory) {
-        this.access.execute((level, pos) -> {
-            craftingComponentsUpdated(level, pos, this.player);
-            ((SimpleBlockEntity) level.getBlockEntity(pos)).sync();
-        });
-    }
-
     private void craftingComponentsUpdated(Level pLevel, BlockPos pos, Player pPlayer) {
         if (!pLevel.isClientSide()) {
             ServerPlayer serverplayer = (ServerPlayer) pPlayer;
@@ -200,19 +214,19 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
             IResearchCapability cap = player.getCapability(ConfigCapabilities.RESEARCH);
             Optional<RecipeHolder<ArcaneCraftingRecipe>> optional = CraftingUtils.findArcaneCraftingRecipe((ServerLevel) pLevel, new ContainerRecipeInput(this.craftingSlots), cap);
             if (optional.isPresent()) {
-                RecipeHolder<ArcaneCraftingRecipe> recipe = optional.get();
-                data.set(DATA_ACTIVE_CRYSTALS, BitPacker.encodeFlags(recipe.value().crystals().keySet(), BitPacker.Length.BYTE));
-                data.set(DATA_REQUIRED_VIS, recipe.value().visAmount());
-                if (this.resultSlots.setRecipeUsed(serverplayer, recipe)) {
-                    result = recipe.value().result().create();
+                this.currentRecipe = optional.get();
+                data.set(DATA_ACTIVE_CRYSTALS, BitPacker.encodeFlags(currentRecipe.value().crystals().keySet(), BitPacker.Length.BYTE));
+                data.set(DATA_REQUIRED_VIS, currentRecipe.value().modifiedVisCost(player));
+                if (this.resultSlots.setRecipeUsed(serverplayer, currentRecipe)) {
+                    result = currentRecipe.value().result().create();
                 }
             } else {
                 data.set(DATA_ACTIVE_CRYSTALS, 0);
                 data.set(DATA_REQUIRED_VIS, -1);
             }
             this.resultSlots.setItem(0, result);
-            setRemoteSlot(CONTAINER_SIZE, result);
-            serverplayer.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), CONTAINER_SIZE, result));
+            setRemoteSlot(SLOT_RESULT, result);
+            serverplayer.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), SLOT_RESULT, result));
         }
     }
 
@@ -224,4 +238,15 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         addSlot(new PredicateSlot(this.craftingSlots, SLOT_FIRE, 10, 1, i -> AspectContainerItem.hasAspect(i, ThaumcraftData.Aspects.FIRE)));
         addSlot(new PredicateSlot(this.craftingSlots, SLOT_EARTH, 10, 59, i -> AspectContainerItem.hasAspect(i, ThaumcraftData.Aspects.EARTH)));
     }
+
+    @Override
+    public void slotChanged(AbstractContainerMenu container, int slotIndex, ItemStack itemStack) {
+        this.access.execute((level, pos) -> {
+            craftingComponentsUpdated(level, pos, this.player);
+            ((SimpleBlockEntity) level.getBlockEntity(pos)).sync();
+        });
+    }
+
+    @Override
+    public void dataChanged(AbstractContainerMenu container, int id, int value) { }
 }

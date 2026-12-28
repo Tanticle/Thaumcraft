@@ -1,12 +1,16 @@
 package art.arcane.thaumcraft.blocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -24,10 +28,16 @@ import art.arcane.thaumcraft.menus.ArcaneWorkbenchMenu;
 import art.arcane.thaumcraft.registries.ConfigBlockEntities;
 import art.arcane.thaumcraft.util.simple.SimpleBlockMaterials;
 import art.arcane.thaumcraft.util.simple.SimpleEntityBlock;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.common.extensions.IPlayerExtension;
+import net.neoforged.neoforge.network.IContainerFactory;
+import org.jspecify.annotations.Nullable;
+
+import java.awt.*;
 
 public class ArcaneWorkbenchBlock extends SimpleEntityBlock<ArcaneWorkbenchBlockEntity> {
 
-    private static final Component CONTAINER_TITLE = Component.translatable("container.chaumtraft.arcane_workbench");
+    private static final Component CONTAINER_TITLE = Component.translatable("container.thaumcraft.arcane_workbench");
     private static final VoxelShape COLLISION = Shapes.join(
             Shapes.block(),
             Shapes.join(
@@ -51,13 +61,18 @@ public class ArcaneWorkbenchBlock extends SimpleEntityBlock<ArcaneWorkbenchBlock
         if (pLevel.isClientSide()) {
             return InteractionResult.SUCCESS;
         } else {
-            pPlayer.openMenu(pState.getMenuProvider(pLevel, pPos));
+            pPlayer.openMenu(getMenuProvider(pState, pLevel, pPos), pPos);
             return InteractionResult.CONSUME;
         }
     }
 
     public MenuProvider getMenuProvider(BlockState pState, Level pLevel, BlockPos pPos) {
-        return new SimpleMenuProvider((id, inv, player) -> new ArcaneWorkbenchMenu(id, inv, getEntity(pLevel, pPos).getInventory(), player, ContainerLevelAccess.create(pLevel, pPos)), CONTAINER_TITLE);
+        return new SimpleMenuProvider((id, inv, player) -> new ArcaneWorkbenchMenu(id, inv, getEntity(pLevel, pPos), ContainerLevelAccess.create(pLevel, pPos)), CONTAINER_TITLE);
+    }
+
+    @Override
+    public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState neighborState, Direction dir) {
+        return dir == Direction.DOWN || dir == Direction.UP;
     }
 
     @Override

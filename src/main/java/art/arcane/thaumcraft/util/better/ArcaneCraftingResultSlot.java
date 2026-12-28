@@ -1,6 +1,8 @@
 package art.arcane.thaumcraft.util.better;
 
-import net.minecraft.server.level.ServerLevel;
+import art.arcane.thaumcraft.data.aura.AuraHelper;
+import art.arcane.thaumcraft.menus.ArcaneWorkbenchMenu;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultContainer;
@@ -13,11 +15,13 @@ public class ArcaneCraftingResultSlot extends Slot {
     private final SimpleContainer craftSlots;
     private final Player player;
     private int removeCount;
+    private final BlockPos tablePos;
 
-    public ArcaneCraftingResultSlot(Player pPlayer, SimpleContainer pCraftSlots, ResultContainer pContainer, int pSlot, int pXPosition, int pYPosition) {
+    public ArcaneCraftingResultSlot(Player pPlayer, SimpleContainer pCraftSlots, ResultContainer pContainer, int pSlot, int pXPosition, int pYPosition, BlockPos tablePos) {
         super(pContainer, pSlot, pXPosition, pYPosition);
         this.player = pPlayer;
         this.craftSlots = pCraftSlots;
+        this.tablePos = tablePos;
     }
 
     public boolean mayPlace(ItemStack pStack) {
@@ -51,39 +55,45 @@ public class ArcaneCraftingResultSlot extends Slot {
         this.removeCount = 0;
     }
 
+    @Override
+    public boolean mayPickup(Player player) {
+        if(player.level().isClientSide())
+                return false;
+        ArcaneCraftingRecipe recipe = (ArcaneCraftingRecipe)((ResultContainer)container).getRecipeUsed().value();
+        return AuraHelper.getVis(player.level(), tablePos) >= recipe.modifiedVisCost(player);
+    }
+
     public void onTake(Player pPlayer, ItemStack pStack) {
+        if(pPlayer.level().isClientSide())
+            return;
         this.checkTakeAchievements(pStack);
         ArcaneCraftingRecipe recipe = (ArcaneCraftingRecipe)((ResultContainer)container).getRecipeUsed().value();
-        ServerLevel world = (ServerLevel)this.player.level();
 
-        /*NonNullList<ItemStack> remains = world.recipeAccess().getRecipeFor(ConfigRecipeTypes.ARCANE_CRAFTING.type(), CraftingInput.of(3, 3, this.craftSlots.getItems()), pPlayer.level());
+        recipe.crystals().forEach((primal, amount) -> craftSlots.removeItem(primal.ordinal(), amount));
 
-        for(int i = 0; i < remains.size(); ++i) {
-            ItemStack currentSlot = this.craftSlots.getItem(i);
-            ItemStack slotRemains = remains.get(i);
-            if(!currentSlot.isEmpty()) {
-                if(i < 6) {
-                    Aspect.Primal primal = Aspect.Primal.values()[i];
-                    if(recipe.getCrystals().containsKey(primal)) {
-                        Thaumcraft.info("Removing %s crystals. [%d]", primal.getSerializedName(), recipe.getCrystals().get(primal));
-                        this.craftSlots.removeItem(i, recipe.getCrystals().get(primal));
-                    }
-                } else {
-                    this.craftSlots.removeItem(i, 1);
-                }
-                currentSlot = this.craftSlots.getItem(i);
+        AuraHelper.drainVis(pPlayer.level(), tablePos, recipe.modifiedVisCost(pPlayer), false);
+
+        for(int i = 0; i < 9; i++) {
+            int slot = ArcaneWorkbenchMenu.SLOT_GRID_START + i;
+            ItemStack itemStack = this.craftSlots.getItem(slot);
+            ItemStack replacement = ItemStack.EMPTY;
+            if(!itemStack.isEmpty() && itemStack.getCraftingRemainder() != null)
+                replacement = itemStack.getCraftingRemainder().create();
+            if (!itemStack.isEmpty()) {
+                this.craftSlots.removeItem(slot, 1);
+                itemStack = this.craftSlots.getItem(slot);
             }
 
-            if(!slotRemains.isEmpty()) {
-                if(currentSlot.isEmpty()) {
-                    this.craftSlots.setItem(i, slotRemains);
-                } else if(ItemStack.isSameItemSameComponents(currentSlot, slotRemains)) {
-                    slotRemains.grow(currentSlot.getCount());
-                    this.craftSlots.setItem(i, slotRemains);
-                } else if(!this.player.getInventory().add(slotRemains)) {
-                    this.player.drop(slotRemains, false);
+            if (!replacement.isEmpty()) {
+                if (itemStack.isEmpty()) {
+                    this.craftSlots.setItem(slot, replacement);
+                } else if (ItemStack.isSameItemSameComponents(itemStack, replacement)) {
+                    replacement.grow(itemStack.getCount());
+                    this.craftSlots.setItem(slot, replacement);
+                } else if (!this.player.getInventory().add(replacement)) {
+                    this.player.drop(replacement, false);
                 }
             }
-        }*/
+        }
     }
 }

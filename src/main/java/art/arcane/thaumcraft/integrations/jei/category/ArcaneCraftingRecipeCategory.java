@@ -50,7 +50,7 @@ public class ArcaneCraftingRecipeCategory implements IRecipeCategory<ArcaneCraft
 
     @Override
     public void draw(ArcaneCraftingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(RenderPipelines.GUI, BACKGROUND_TEXTURE, 0, 0, 0, 0, getWidth(), getHeight(), getWidth(), getHeight());
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, 0, 0, 0, 0, getWidth(), getHeight(), getWidth(), getHeight());
 
         var pose = guiGraphics.pose();
         pose.pushMatrix();
