@@ -23,6 +23,10 @@ public class Colour {
         return new Colour((byte)r, (byte)g, (byte)b, (byte)255);
     }
 
+    public static Colour fromRGB(float r, float g, float b) {
+        return Colour.fromARGB(1F, r, g, b);
+    }
+
     public static Colour fromARGB(int a, int r, int g, int b) {
         return new Colour((byte)r, (byte)g, (byte)b, (byte)a);
     }

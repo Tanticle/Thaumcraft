@@ -4,7 +4,7 @@
 
 ## Bugs
 
-- Dioptra quads are drawn the wrong way around?
+- Dioptra east and south sides darker than it's supposed to.
 
 ## Cleanup
 
@@ -318,7 +318,7 @@
     - [ ] Stabilizers
     - [ ] Pattern Crafter (automates arcane workbench crafting)
 - [ ] **Utility**
-    - [X] Dioptra * NEEDS VATUU POLISH FOR RENDERER & BLOCK MODEL
+    - [X] Dioptra
     - [X] Arcane Levitator
     - [X] Hungry Chest (TODO: Blocked Logic and Cat sitting)
     - [X] Everfull Urn
