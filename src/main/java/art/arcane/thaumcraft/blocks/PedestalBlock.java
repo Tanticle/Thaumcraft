@@ -71,28 +71,11 @@ public class PedestalBlock extends SimpleEntityBlock<PedestalBlockEntity> implem
         ItemStack heldStack = pPlayer.getItemInHand(pHand);
 
         if (!pLevel.isClientSide()) {
+            if(ItemStack.isSameItemSameComponents(pedestalStack, heldStack))
+                return InteractionResult.SUCCESS;
             if (!pedestalStack.isEmpty() && !pPlayer.getInventory().add(pedestalStack))
                 pLevel.addFreshEntity(new ItemEntity(pLevel, pPos.getX() + 0.5, pPos.getY() + 1, pPos.getZ() + 0.5, pedestalStack));
             be.setItemStack(heldStack.split(1));
-            be.sync();
-            pLevel.playSound(null, pPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
-        }
-
-        return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
-        if (!(pLevel.getBlockEntity(pPos) instanceof PedestalBlockEntity be))
-            return InteractionResult.FAIL;
-        if (pPlayer.isCrouching() || be.getItemStack().isEmpty()) //TODO - BE, fix pickup logic happening with empty content.
-            return InteractionResult.PASS;
-
-        if(!pLevel.isClientSide()) {
-            ItemStack pedestalStack = be.getItemStack();
-            if (!pPlayer.getInventory().add(pedestalStack))
-                pLevel.addFreshEntity(new ItemEntity(pLevel, pPos.getX() + 0.5, pPos.getY() + 1, pPos.getZ() + 0.5, pedestalStack));
-            be.setItemStack(ItemStack.EMPTY);
             be.sync();
             pLevel.playSound(null, pPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
         }
