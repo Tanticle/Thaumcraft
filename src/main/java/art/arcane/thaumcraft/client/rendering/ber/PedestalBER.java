@@ -32,7 +32,7 @@ public class PedestalBER extends SimpleBER<PedestalBlockEntity, PedestalBER.Rend
     protected void extractRenderState(PedestalBlockEntity blockEntity, RenderState state, float partialTicks, Vec3 cameraPosition) {
         state.update(context.itemModelResolver(), blockEntity.getItemStack(), blockEntity.getLevel(),
                 blockEntity.getBlockState().getBlock() == ConfigBlocks.ARCANE_PEDESTAL.block(),
-                Mth.rotLerp(partialTicks, (blockEntity.getLevel().getGameTime() + partialTicks - 1) % 360, blockEntity.getLevel().getGameTime() % 360));
+                Mth.rotLerp(partialTicks, (blockEntity.getLevel().getGameTime() + partialTicks - 1) + blockEntity.getBlockPos().asLong() % 360, blockEntity.getLevel().getGameTime() + blockEntity.getBlockPos().asLong() % 360));
     }
 
     @Override
