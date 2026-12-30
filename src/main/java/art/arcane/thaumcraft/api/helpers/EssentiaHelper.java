@@ -335,7 +335,7 @@ public final class EssentiaHelper {
         if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
             return;
         }
-        int color = ConfigDataRegistries.ASPECTS.get(serverLevel.registryAccess(), aspect).colour().argb32(true);
+        int color = ConfigDataRegistries.ASPECTS.getOrDefault(serverLevel.registryAccess(), aspect).colour().argb32(true);
         PacketDistributor.sendToPlayersNear(
                 serverLevel,
                 null,

@@ -75,7 +75,7 @@ public class ArcaneCraftingRecipeCategory implements IRecipeCategory<ArcaneCraft
 
             var amount = recipe.crystals().getOrDefault(crystalKind, 0);
             if (amount != 0) {
-                var aspect = ConfigDataRegistries.ASPECTS.getHolder(Minecraft.getInstance().getConnection().registryAccess(), crystalKind.getId());
+                var aspect = ConfigDataRegistries.ASPECTS.getHolderOrDefault(Minecraft.getInstance().getConnection().registryAccess(), crystalKind.getId());
                 var crystalItem = ConfigItems.VIS_CRYSTAL.value().create(aspect);
                 crystalItem.setCount(amount);
                 slot.add(crystalItem);

@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import art.arcane.thaumcraft.api.aspects.Aspect;
@@ -15,7 +14,7 @@ import art.arcane.thaumcraft.registries.ConfigDataRegistries;
 public final class AspectRenderer {
 
     public static void renderAspectGui(GuiGraphicsExtractor graphics, ResourceKey<Aspect> aspect, int x, int y, int size, int amount, boolean sdf) {
-        Holder<Aspect> fromReg = ConfigDataRegistries.ASPECTS.getHolder(Minecraft.getInstance().getConnection().registryAccess(), aspect);
+        Holder<Aspect> fromReg = ConfigDataRegistries.ASPECTS.getHolderOrDefault(Minecraft.getInstance().getConnection().registryAccess(), aspect);
         renderAspectGui(graphics, fromReg, x, y, size, amount, sdf);
     }
 

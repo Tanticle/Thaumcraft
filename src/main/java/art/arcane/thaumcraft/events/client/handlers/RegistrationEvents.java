@@ -67,7 +67,7 @@ public class RegistrationEvents {
 	@SubscribeEvent
 	public static void onBlockColorTintingRegister(RegisterColorHandlersEvent.BlockTintSources e) {
 		ConfigBlocks.CRYSTAL_COLONY.forEach((aspect, block) -> {
-			e.register(List.of(state -> ConfigDataRegistries.ASPECTS.get(RegistryUtils.access(), aspect.getId()).colour().argb32(true)), block.block());
+			e.register(List.of(state -> ConfigDataRegistries.ASPECTS.getOrDefault(RegistryUtils.access(), aspect.getId()).colour().argb32(true)), block.block());
 		});
 
 		e.register(List.of(new BlockTintSource() {

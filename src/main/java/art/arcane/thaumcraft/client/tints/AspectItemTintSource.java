@@ -26,7 +26,7 @@ public class AspectItemTintSource implements ItemTintSource {
             return c.argb32(true);
         } else if (itemStack.getItem() instanceof AspectContainerItem item) {
             AspectList list = item.getAspects(itemStack);
-            Colour c = ConfigDataRegistries.ASPECTS.get(clientLevel.registryAccess(), list.aspectsPresent().get(0)).colour();
+            Colour c = ConfigDataRegistries.ASPECTS.getOrDefault(clientLevel.registryAccess(), list.aspectsPresent().get(0)).colour();
             return c.argb32(true);
         }
         return 0xFFFFFFFF;

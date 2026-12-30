@@ -1,12 +1,8 @@
 package art.arcane.thaumcraft.client.screens;
 
-import art.arcane.thaumcraft.api.ThaumcraftData;
-import art.arcane.thaumcraft.data.aspects.AspectRegistry;
 import art.arcane.thaumcraft.registries.ConfigDataRegistries;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.CraftingScreen;
-import net.minecraft.client.gui.screens.inventory.FurnaceScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -14,14 +10,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.phys.Vec2;
 import art.arcane.thaumcraft.Thaumcraft;
 import art.arcane.thaumcraft.api.aspects.Aspect;
 import art.arcane.thaumcraft.menus.ArcaneWorkbenchMenu;
 import art.arcane.thaumcraft.util.BitPacker;
-
-import java.util.List;
-import java.util.Map;
 
 public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkbenchMenu> {
 
@@ -51,7 +43,7 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
 
         var pPoseStack = graphics.pose();
         BitPacker.readFlags(menu.getData().get(ArcaneWorkbenchMenu.DATA_ACTIVE_CRYSTALS), Aspect.Primal.class, BitPacker.Length.BYTE).forEach(p -> {
-            int color = ConfigDataRegistries.ASPECTS.get(minecraft.level.registryAccess(), p.getId()).colour().argb32(.5F);
+            int color = ConfigDataRegistries.ASPECTS.getOrDefault(minecraft.level.registryAccess(), p.getId()).colour().argb32(.5F);
             pPoseStack.pushMatrix();
             Slot slot = menu.getSlot(p.ordinal());
             pPoseStack.translate(width / 2F + slot.x - 96.5F, height / 2F + slot.y - 90.5F);

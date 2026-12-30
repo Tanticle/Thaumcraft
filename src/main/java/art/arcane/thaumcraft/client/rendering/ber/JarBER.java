@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -44,11 +43,11 @@ public class JarBER extends SimpleBER<JarBlockEntity, JarBER.RenderState> {
     @Override
     protected void extractRenderState(JarBlockEntity blockEntity, RenderState state, float partialTicks, Vec3 cameraPosition) {
         if(blockEntity.getCurrentAspect() != null) {
-            state.aspect = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolder(blockEntity.getLevel().registryAccess(), blockEntity.getCurrentAspect()), false, false);
+            state.aspect = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolderOrDefault(blockEntity.getLevel().registryAccess(), blockEntity.getCurrentAspect()), false, false);
             state.fillPercent = blockEntity.getFillPercent();
         }
         if(blockEntity.getLabel() != null) {
-            state.label = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolder(blockEntity.getLevel().registryAccess(), blockEntity.getLabel()), false, false);
+            state.label = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolderOrDefault(blockEntity.getLevel().registryAccess(), blockEntity.getLabel()), false, false);
             state.labelDirection = getRotation(blockEntity.getLabelDirection());
         }
     }

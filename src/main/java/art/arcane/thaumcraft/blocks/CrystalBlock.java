@@ -43,7 +43,7 @@ public class CrystalBlock extends DirectionalBlock {
     }
 
     public Aspect getAspect(RegistryAccess access) {
-        return ConfigDataRegistries.ASPECTS.get(access, this.aspect.getId());
+        return ConfigDataRegistries.ASPECTS.getOrDefault(access, this.aspect.getId());
     }
 
     public CrystalBlock(BlockBehaviour.Properties properties, CrystalAspect aspect) {

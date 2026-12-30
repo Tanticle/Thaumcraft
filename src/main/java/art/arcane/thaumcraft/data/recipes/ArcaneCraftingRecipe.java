@@ -88,9 +88,9 @@ public record ArcaneCraftingRecipe(
     private boolean playerKnowsResearch(Level level, IResearchCapability p) {
         if (this.requiredResearch == null)
             return true;
-        Holder<ResearchEntry> entry = ConfigDataRegistries.RESEARCH_ENTRIES.getHolder(level.registryAccess(), requiredResearch);
-        return p.getResearchCompletion(entry) == IResearchCapability.ResearchCompletion.COMPLETE;
-    }
+        Optional<Holder.Reference<ResearchEntry>> optional = ConfigDataRegistries.RESEARCH_ENTRIES.getHolder(level.registryAccess(), requiredResearch);
+		return optional.map(researchEntryReference -> p.getResearchCompletion(researchEntryReference) == IResearchCapability.ResearchCompletion.COMPLETE).orElseGet(() -> p.hasResearchTag(requiredResearch.identifier()));
+	}
 
     public static final MapCodec<ArcaneCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             ResourceKey.codec(ThaumcraftData.Registries.RESEARCH_ENTRY).optionalFieldOf("requiredResearch").forGetter(obj -> Optional.ofNullable(obj.requiredResearch)),

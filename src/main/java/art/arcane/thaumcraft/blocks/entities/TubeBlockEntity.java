@@ -15,8 +15,6 @@ import com.google.common.collect.Sets;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
@@ -235,7 +233,7 @@ public class TubeBlockEntity extends SimpleBlockEntity implements IEssentiaCapab
             return DEFAULT_VENT_COLOR;
         }
         try {
-            return ConfigDataRegistries.ASPECTS.get(this.level.registryAccess(), key).colour().argb32(false) & 0xFFFFFF;
+            return ConfigDataRegistries.ASPECTS.getOrDefault(this.level.registryAccess(), key).colour().argb32(false) & 0xFFFFFF;
         } catch (Exception ignored) {
             return DEFAULT_VENT_COLOR;
         }

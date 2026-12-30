@@ -1,26 +1,17 @@
 package art.arcane.thaumcraft.client.rendering.ber;
 
-import art.arcane.thaumcraft.Thaumcraft;
 import art.arcane.thaumcraft.api.ThaumcraftData;
-import art.arcane.thaumcraft.data.aspects.AspectRegistry;
 import art.arcane.thaumcraft.util.simple.SimpleBER;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
 import org.joml.Quaternionf;
-import art.arcane.thaumcraft.api.aspects.Aspect;
 import art.arcane.thaumcraft.blocks.entities.CreativeAspectSourceBlockEntity;
 import art.arcane.thaumcraft.client.rendering.AspectRenderer;
 import art.arcane.thaumcraft.registries.ConfigDataRegistries;
@@ -34,7 +25,7 @@ public class CreativeAspectSourceBER extends SimpleBER<CreativeAspectSourceBlock
     @Override
     protected void extractRenderState(CreativeAspectSourceBlockEntity blockEntity, RenderState state, float partialTicks, Vec3 cameraPosition) {
         if(blockEntity.getAspect() != ThaumcraftData.Aspects.UNKNOWN) {
-           AspectRenderer.RenderData data = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolder(blockEntity.getLevel().registryAccess(), blockEntity.getAspect()), false, false);
+           AspectRenderer.RenderData data = AspectRenderer.getRenderData(ConfigDataRegistries.ASPECTS.getHolderOrDefault(blockEntity.getLevel().registryAccess(), blockEntity.getAspect()), false, false);
             state.aspectTexture = data.texture();
             state.aspectColour = data.color();
         } else {

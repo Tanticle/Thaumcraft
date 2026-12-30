@@ -30,6 +30,7 @@ public class ArcaneCraftingProvider extends CodecDataProvider<ArcaneCraftingReci
                         "+ +",
                         "#+#",
                         Map.of('#', Ingredient.of(Items.STICK), '+', Ingredient.of(Items.GOLD_INGOT)))
+                .setRequiredResearch(ThaumcraftData.ResearchEntries.UNLOCK_ARTIFICE)
                 .setCrystalCost(Map.of(Aspect.Primal.AIR, 1))
                 .setVisCost(20).build());
 
@@ -39,6 +40,7 @@ public class ArcaneCraftingProvider extends CodecDataProvider<ArcaneCraftingReci
                         "+++",
                         "###",
                         Map.of('#', Ingredient.of(Items.STONE), '+', Ingredient.of(Items.GLASS)))
+                .setRequiredResearch(ThaumcraftData.ResearchEntries.INFUSION_INSTABILITY)
                 .setCrystalCost(Map.of(Aspect.Primal.ORDER, 2))
                 .setVisCost(20).build());
     }

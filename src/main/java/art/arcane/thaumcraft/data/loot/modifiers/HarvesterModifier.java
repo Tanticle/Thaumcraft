@@ -35,7 +35,7 @@ public class HarvesterModifier extends LootModifier {
         if(context.getLevel().getRandom().nextInt(5) > level || list.isEmpty())
             return generatedLoot;
         for (int i = 0; i < list.getAspects().size(); i += 1 + context.getRandom().nextInt(2))
-            generatedLoot.add(ConfigItems.VIS_CRYSTAL.value().create(ConfigDataRegistries.ASPECTS.getHolder(context.getLevel().registryAccess(), list.aspectsPresent().get(i))));
+            generatedLoot.add(ConfigItems.VIS_CRYSTAL.value().create(ConfigDataRegistries.ASPECTS.getHolderOrDefault(context.getLevel().registryAccess(), list.aspectsPresent().get(i))));
         return generatedLoot;
     }
 

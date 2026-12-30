@@ -12,5 +12,7 @@ public class ResearchEntryProvider extends SimpleDataProvider<ResearchEntry> {
     }
 
     @Override
-    public void createEntries() { }
+    public void createEntries() {
+        context.register(ThaumcraftData.ResearchEntries.UNKNOWN, ResearchEntry.EMPTY);
+    }
 }

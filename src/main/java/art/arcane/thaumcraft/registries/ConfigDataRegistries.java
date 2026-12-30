@@ -19,6 +19,7 @@ import art.arcane.thaumcraft.data.research.ResearchCategory;
 import art.arcane.thaumcraft.data.research.ResearchEntry;
 import art.arcane.thaumcraft.util.ReflectionUtils;
 
+import java.util.Optional;
 import java.util.stream.Stream;
 
 @EventBusSubscriber(modid = Thaumcraft.MOD_ID)
@@ -54,12 +55,21 @@ public final class ConfigDataRegistries {
 
     public record DataRegistry<T>(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> syncCodec, Identifier missingId) {
 
-        public T get(HolderLookup.Provider registries, ResourceKey<T> id) {
-            return getHolder(registries, id).value();
+        public T getOrDefault(HolderLookup.Provider registries, ResourceKey<T> id) {
+            return getHolderOrDefault(registries, id).value();
         }
 
-        public Holder<T> getHolder(HolderLookup.Provider registries, ResourceKey<T> id) {
-            return registries.lookupOrThrow(key).get(id).orElse(defaultValue(registries));
+        public Holder<T> getHolderOrDefault(HolderLookup.Provider registries, ResourceKey<T> id) {
+            Optional<Holder.Reference<T>> value = registries.lookupOrThrow(key).get(id);
+            if(value.isEmpty()) {
+                Thaumcraft.error("Tried to find missing data entry: " + id);
+                return defaultValue(registries);
+            }
+            return value.get();
+        }
+
+        public Optional<Holder.Reference<T>> getHolder(HolderLookup.Provider registries, ResourceKey<T> id) {
+            return registries.lookupOrThrow(key).get(id);
         }
 
         public Stream<ResourceKey<T>> keys(HolderLookup.Provider access) {

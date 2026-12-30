@@ -3,8 +3,6 @@ package art.arcane.thaumcraft.data.attachments;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.core.Direction;
@@ -70,7 +68,7 @@ public class AuraAttachment {
                 return DEFAULT_AURA_LEVEL;
             }
             ResourceKey<AuraBiomeInfo> auraBiome = ResourceKey.create(ThaumcraftData.Registries.AURA_BIOME_INFO, key.get().identifier());
-            AuraBiomeInfo info = ConfigDataRegistries.AURA_BIOME_INFO.get(access, auraBiome);
+            AuraBiomeInfo info = ConfigDataRegistries.AURA_BIOME_INFO.getOrDefault(access, auraBiome);
             float level = info != null ? info.auraLevel() : DEFAULT_AURA_LEVEL;
             return level > 0.01f ? level : DEFAULT_AURA_LEVEL;
         } catch (Exception e) {

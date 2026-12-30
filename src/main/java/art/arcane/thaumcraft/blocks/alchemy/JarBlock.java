@@ -149,7 +149,7 @@ public class JarBlock extends SimpleEntityBlock<JarBlockEntity> {
                         jar.sync();
                         if(!pPlayer.isCreative()) {
                             handItem.shrink(1);
-                            pPlayer.addItem(ConfigItems.PHIAL.value().create(ConfigDataRegistries.ASPECTS.getHolder(pLevel.registryAccess(), aspect)));
+                            pPlayer.addItem(ConfigItems.PHIAL.value().create(ConfigDataRegistries.ASPECTS.getHolderOrDefault(pLevel.registryAccess(), aspect)));
                         }
                         return InteractionResult.SUCCESS;
                     } else {

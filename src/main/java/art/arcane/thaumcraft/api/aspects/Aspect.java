@@ -31,7 +31,7 @@ public record Aspect(Colour colour, List<ResourceKey<Aspect>> components) {
     public static final Holder<Aspect> UNKNOWN_HOLDER = new FallbackHolder<>(ThaumcraftData.Aspects.UNKNOWN, UNKNOWN);
 
     public static Component getName(HolderLookup.Provider provider, ResourceKey<Aspect> key, boolean pureColor, boolean primalColor) {
-        return getName(key == null ? null : ConfigDataRegistries.ASPECTS.getHolder(provider, key), pureColor, primalColor);
+        return getName(key == null ? null : ConfigDataRegistries.ASPECTS.getHolderOrDefault(provider, key), pureColor, primalColor);
     }
 
     public static Component getName(Holder<Aspect> aspect, boolean pureColor, boolean primalColor) {
