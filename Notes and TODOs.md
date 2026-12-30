@@ -4,10 +4,7 @@
 
 ## Bugs
 
-- Rendering isn't working (BERs not showing)
-- Pedestals run pickup logic when their slot is empty
 - Dioptra quads are drawn the wrong way around?
-- Research requirements are being ignored
 
 ## Cleanup
 
