@@ -98,6 +98,10 @@
   "block.thaumcraft.table_stone": "Stone Table",
   "block.thaumcraft.table_wood": "Wood Table",
 
+  "block.thaumcraft.smelter_base": "Essentia Smeltery",
+  "block.thaumcraft.smelter_thaumium": "Thaumium Essentia Smeltery",
+  "block.thaumcraft.smelter_void": "Void Metal Essentia Smeltery",
+
   "biome.thaumcraft.magical_forest": "Magical Forest",
 
   "item.thaumcraft.jar_brace": "Brass Lid Brace",

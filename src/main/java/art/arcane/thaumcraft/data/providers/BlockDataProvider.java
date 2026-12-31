@@ -1,16 +1,15 @@
 package art.arcane.thaumcraft.data.providers;
 
 import art.arcane.thaumcraft.api.ThaumcraftData;
+import art.arcane.thaumcraft.blocks.alchemy.*;
 import art.arcane.thaumcraft.client.tints.DyeItemTintSource;
 import com.google.common.collect.ImmutableMap;
-import com.google.errorprone.annotations.Var;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.*;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.block.dispatch.multipart.CombinedCondition;
@@ -35,11 +34,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import art.arcane.thaumcraft.Thaumcraft;
 import art.arcane.thaumcraft.blocks.CrystalBlock;
 import art.arcane.thaumcraft.blocks.InfusionPillarBlock;
-import art.arcane.thaumcraft.blocks.alchemy.CreativeAspectSourceBlock;
-import art.arcane.thaumcraft.blocks.alchemy.EssentiaInputBlock;
-import art.arcane.thaumcraft.blocks.alchemy.EssentiaOutputBlock;
-import art.arcane.thaumcraft.blocks.alchemy.JarBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeBlock;
 import art.arcane.thaumcraft.blocks.DioptraBlock;
 import art.arcane.thaumcraft.blocks.LevitatorBlock;
 import art.arcane.thaumcraft.client.tints.AspectItemTintSource;
@@ -136,6 +130,34 @@ public class BlockDataProvider extends ModelProvider {
 
         simpleExistingBlock(ConfigBlocks.TABLE_STONE, Thaumcraft.id("block/table"), TextureSlot.TOP, TextureSlot.SIDE);
         simpleExistingBlock(ConfigBlocks.TABLE_WOOD, Thaumcraft.id("block/table"), TextureSlot.TOP, TextureSlot.SIDE);
+
+        registerSmelters();
+    }
+
+    private void registerSmelters() {
+        Set.of(ConfigBlocks.SMELTER_BASE, ConfigBlocks.SMELTER_THAUMIUM, ConfigBlocks.SMELTER_VOID).forEach(block -> {
+            Identifier id = RegistryUtils.getBlockLocation(block.blockSupplier());
+            TextureMapping mapping = new TextureMapping()
+                    .put(TextureSlot.FRONT, new Material(id.withSuffix("_front_off")))
+                    .put(TextureSlot.SIDE, new Material(id.withSuffix("_side")))
+                    .put(TextureSlot.TOP, new Material(Thaumcraft.id("block/smelter_top")));
+            if(block == ConfigBlocks.SMELTER_BASE)
+                mapping.put(TextureSlot.BOTTOM, new Material(Identifier.withDefaultNamespace("block/furnace_top")));
+            else if(block == ConfigBlocks.SMELTER_THAUMIUM)
+                mapping.put(TextureSlot.BOTTOM, new Material(Thaumcraft.id("block/metal_thaumium")));
+            else
+                mapping.put(TextureSlot.BOTTOM, new Material(Thaumcraft.id("block/metal_void")));
+
+            MultiVariant modelOff = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(id.withSuffix("_off"), mapping, blocks.modelOutput));
+            mapping.put(TextureSlot.FRONT, new Material(id.withSuffix("_front_on")));
+            MultiVariant modelOn = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(id.withSuffix("_on"), mapping, blocks.modelOutput));
+
+            blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.block())
+                    .with(BlockModelGenerators.createBooleanModelDispatch(EssentiaSmelterBlock.LIT, modelOn, modelOff))
+                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+
+            blockParentItem(block, id.withSuffix("_off"));
+        });
     }
 
     private void registerGreatwoodTree() {
@@ -177,7 +199,6 @@ public class BlockDataProvider extends ModelProvider {
     }
 
     private void registerLogBlock(ConfigBlocks.BlockObject<? extends RotatedPillarBlock> block) {
-
         Identifier id = RegistryUtils.getBlockLocation(block.blockSupplier());
         TextureMapping mapping = new TextureMapping()
                 .put(TextureSlot.SIDE, new Material(id))

@@ -1,24 +1,6 @@
 package art.arcane.thaumcraft.registries;
 
-import art.arcane.thaumcraft.blocks.entities.ArcaneWorkbenchBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.NitorBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.CreativeAspectSourceBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.CrucibleBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.DioptraBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.EssentiaInputBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.EssentiaOutputBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.EverfullUrnBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.HungryChestBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.JarBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.LevitatorBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.PedestalBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.RunicMatrixBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeBufferBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeFilterBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeOnewayBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeRestrictBlockEntity;
-import art.arcane.thaumcraft.blocks.entities.TubeValveBlockEntity;
+import art.arcane.thaumcraft.blocks.entities.*;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -117,6 +99,10 @@ public final class ConfigBlockEntities {
     public static final BlockEntityObject<NitorBlockEntity> NITOR = register(BlockEntities.NITOR,
             NitorBlockEntity::new,
             ConfigBlocks.NITOR);
+
+    public static final BlockEntityObject<EssentiaSmelterBlockEntity> ESSENTIA_SMELTER = register(BlockEntities.ESSENTIA_SMELTER,
+            EssentiaSmelterBlockEntity::new,
+            ConfigBlocks.SMELTER_BASE, ConfigBlocks.SMELTER_THAUMIUM, ConfigBlocks.SMELTER_VOID);
 
     /* -------------------------------------------------------------------------------------------------------------- */
 

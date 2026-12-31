@@ -10,17 +10,7 @@ import art.arcane.thaumcraft.blocks.LamplightBlock;
 import art.arcane.thaumcraft.blocks.LevitatorBlock;
 import art.arcane.thaumcraft.blocks.PedestalBlock;
 import art.arcane.thaumcraft.blocks.RunicMatrixBlock;
-import art.arcane.thaumcraft.blocks.alchemy.CreativeAspectSourceBlock;
-import art.arcane.thaumcraft.blocks.alchemy.EssentiaInputBlock;
-import art.arcane.thaumcraft.blocks.alchemy.EssentiaOutputBlock;
-import art.arcane.thaumcraft.blocks.alchemy.CrucibleBlock;
-import art.arcane.thaumcraft.blocks.alchemy.JarBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeBufferBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeFilterBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeOnewayBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeRestrictBlock;
-import art.arcane.thaumcraft.blocks.alchemy.TubeValveBlock;
+import art.arcane.thaumcraft.blocks.alchemy.*;
 import art.arcane.thaumcraft.blocks.devices.EverfullUrnBlock;
 import art.arcane.thaumcraft.blocks.devices.HungryChestBlock;
 import art.arcane.thaumcraft.blocks.NitorBlock;
@@ -85,6 +75,9 @@ public final class ConfigBlocks {
 	public static final BlockObject<PedestalBlock> ELDRITCH_PEDESTAL = registerBlock(Blocks.ELDRITCH_PEDESTAL, p -> new PedestalBlock(p, .0025F), ConfigCreativeTabs.MAIN);
 	public static final BlockObject<JarBlock> WARDED_JAR = registerBlock(Blocks.WARDED_JAR, p -> new JarBlock(false, p), ConfigCreativeTabs.MAIN);
 	public static final BlockObject<JarBlock> VOID_JAR = registerBlock(Blocks.VOID_JAR, p -> new JarBlock(true, p), ConfigCreativeTabs.MAIN);
+    public static final BlockObject<EssentiaSmelterBlock> SMELTER_BASE = registerBlock(Blocks.ESSENTIA_SMELTER_BASE, p ->  new EssentiaSmelterBlock(EssentiaSmelterBlock.Tier.BASIC, p), ConfigCreativeTabs.MAIN);
+    public static final BlockObject<EssentiaSmelterBlock> SMELTER_THAUMIUM = registerBlock(Blocks.ESSENTIA_SMELTER_THAUMIUM, p ->  new EssentiaSmelterBlock(EssentiaSmelterBlock.Tier.THAUMIUM, p), ConfigCreativeTabs.MAIN);
+    public static final BlockObject<EssentiaSmelterBlock> SMELTER_VOID = registerBlock(Blocks.ESSENTIA_SMELTER_VOID, p ->  new EssentiaSmelterBlock(EssentiaSmelterBlock.Tier.VOID, p), ConfigCreativeTabs.MAIN);
 
 	public static final BlockObject<InfusionModifierBlock> INFUSION_STONE_SPEED = registerBlock(Blocks.INFUSION_STONE_SPEED, p -> new InfusionModifierBlock(p, 0.01F, -1), ConfigCreativeTabs.MAIN);
 	public static final BlockObject<InfusionModifierBlock> INFUSION_STONE_COST = registerBlock(Blocks.INFUSION_STONE_COST, p -> new InfusionModifierBlock(p, -0.02F, 1), ConfigCreativeTabs.MAIN);

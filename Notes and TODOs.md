@@ -1,10 +1,16 @@
 # Thaumcraft - Notes & TODO
 
 ---
+## WIP
+
+- Essentia Smelters
+- Alembic
+- Bellows
 
 ## Bugs
 
 - Dioptra east and south sides darker than it's supposed to.
+- Arcane Workbench block culls adjacent block faces on x and z axis.
 
 ## Cleanup
 

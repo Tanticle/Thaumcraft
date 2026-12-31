@@ -394,6 +394,10 @@ public final class ThaumcraftData {
 
         public static final Identifier TABLE_STONE = Thaumcraft.id("table_stone");
         public static final Identifier TABLE_WOOD = Thaumcraft.id("table_wood");
+
+        public static final Identifier ESSENTIA_SMELTER_BASE = Thaumcraft.id("smelter_base");
+        public static final Identifier ESSENTIA_SMELTER_THAUMIUM = Thaumcraft.id("smelter_thaumium");
+        public static final Identifier ESSENTIA_SMELTER_VOID = Thaumcraft.id("smelter_void");
     }
 
     public static final class CreativeTabs {
@@ -421,6 +425,7 @@ public final class ThaumcraftData {
         public static final Identifier HUNGRY_CHEST = Blocks.HUNGRY_CHEST;
         public static final Identifier EVERFULL_URN = Blocks.EVERFULL_URN;
         public static final Identifier NITOR = Blocks.NITOR;
+        public static final Identifier ESSENTIA_SMELTER = Thaumcraft.id("essentia_smelter");
     }
 
     public static final class Entities {
